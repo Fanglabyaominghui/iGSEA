@@ -1,0 +1,29 @@
+Package: iGSEA
+Type: Package
+Title: Improved Gene Set Enrichment Analysis
+Version: 0.1.1
+Authors@R: c(
+    person("Ziyan", "Jin", role = "aut"),
+    person("Minghui", "Yao", role = "aut"),
+    person("Shaoke", "Lu", role = "aut"),
+    person("Dingkang", "Zhao", role = "aut"),
+    person("JianXiong", "Wu", role = "aut"),
+    person("Shuai", "Mu", role = "aut"),
+    person("Zhaoyuan", "Fang", email = "fangzhaoyuan@sibs.ac.cn",
+           role = c("aut", "cre"))
+  )
+Description: iGSEA is a gene set enrichment framework that introduces
+    bilateral (up/down) enrichment modelling, dual-weight strategies,
+    effective-sample-size correction and a standardised enrichment score
+    (NES = ES / ES.norm). The package provides a classic two-group test
+    (iGSEA()), a per-cell or per-spot single-sample scorer
+    (iGSEA.single()) for single-cell and spatial transcriptomics data,
+    and a pre-ranked gene-list interface (iGSEA_preranked()).
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 3.5.0)
+Imports: stats, utils, parallel
+Suggests: DESeq2, limma, pracma
+RoxygenNote: 7.3.2
+URL: https://github.com/Fanglabyaominghui/iGSEA
+BugReports: https://github.com/Fanglabyaominghui/iGSEA/issues

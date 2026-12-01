@@ -1,0 +1,23 @@
+## ---- core ---------------------------------------------------------
+export(iGSEA)
+export(iGSEA_preranked)
+export(iGSEA.deseq)
+export(iGSEA.deseq.stat)
+export(calculatecor)
+export(ks.test.weight.effective)
+export(ks.test.weight)
+export(KS.mean.oneside)
+export(KS.mean.twosides)
+
+## ---- single-sample (UCell / ssGSEA style) --------------------------
+export(iGSEA.single)
+export(iGSEA.single.parallel)
+
+## ---- helpers -------------------------------------------------------
+export(norm.rnaseq)
+export(drop_gene)
+export(dataclean)
+
+import(stats)
+importFrom(utils, head, tail)
+importFrom(parallel, mclapply, makeCluster, stopCluster, parLapply)
