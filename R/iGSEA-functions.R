@@ -360,17 +360,19 @@ function (geneMatrix, gene.labels, class.labels, geneset, exact = NULL,
 {
     if (gs.size.threshold.min <= 0) 
         warning("geneset should at least have one gene")
-    dds <- DESeqDataSetFromMatrix(countData = round(datacounts), 
+    dds <- DESeq2::DESeqDataSetFromMatrix(countData = round(datacounts), 
         colData = group, design = ~group)
-    dds <- DESeq(dds)
-    resultsNames(dds)
-    res <- results(dds)
+    dds <- DESeq2::DESeq(dds)
+    DESeq2::resultsNames(dds)
+    res <- DESeq2::results(dds)
     res_deseq2 <- as.data.frame(res)
     res_deseq2 <- res_deseq2[res_deseq2$baseMean > 0, ]
     res_deseq2$genes = rownames(res_deseq2)
-    cluster.genes <- res_deseq2 %>% arrange(desc(log2FoldChange)) %>% 
-        dplyr::select(genes, log2FoldChange)
-    ranks <- deframe(cluster.genes)
+    cluster.genes <- dplyr::select(
+        dplyr::arrange(res_deseq2, dplyr::desc(log2FoldChange)),
+        genes, log2FoldChange
+    )
+    ranks <- tibble::deframe(cluster.genes)
     cor <- ranks
     gene.labels <- names(cor)
     cols <- length(geneMatrix[1, ])
@@ -577,17 +579,19 @@ function (geneMatrix, gene.labels, class.labels, geneset, exact = NULL,
 {
     if (gs.size.threshold.min <= 0) 
         warning("geneset should at least have one gene")
-    dds <- DESeqDataSetFromMatrix(countData = round(datacounts), 
+    dds <- DESeq2::DESeqDataSetFromMatrix(countData = round(datacounts), 
         colData = group, design = ~group)
-    dds <- DESeq(dds)
-    resultsNames(dds)
-    res <- results(dds)
+    dds <- DESeq2::DESeq(dds)
+    DESeq2::resultsNames(dds)
+    res <- DESeq2::results(dds)
     res_deseq2 <- as.data.frame(res)
     res_deseq2 <- res_deseq2[res_deseq2$baseMean > 0, ]
     res_deseq2$genes = rownames(res_deseq2)
-    cluster.genes <- res_deseq2 %>% arrange(desc(stat)) %>% dplyr::select(genes, 
-        stat)
-    ranks <- deframe(cluster.genes)
+    cluster.genes <- dplyr::select(
+        dplyr::arrange(res_deseq2, dplyr::desc(stat)),
+        genes, stat
+    )
+    ranks <- tibble::deframe(cluster.genes)
     cor <- ranks
     gene.labels <- names(cor)
     cols <- length(geneMatrix[1, ])
@@ -1137,7 +1141,7 @@ function (x, y, ..., alternative = c("two.sided", "less", "greater"),
             z = cumsum(ifelse(order(w, decreasing = T) <= n.x, 
                 rn1, -rn2))
         }
-        else break
+        else stop("Unknown weighting method")
         RES <- z
         max.ES <- max(RES)
         min.ES <- min(RES)
@@ -1237,7 +1241,7 @@ function (x, y, ..., alternative = c("two.sided", "less", "greater"),
             ny <- sum(abs(y))^2/sum(abs(y)^2)
             n <- nx * ny/(nx + ny)
         }
-        else break
+        else stop("Unknown weighting method")
         ES.norm <- ifelse(alternative == "two.sided", KS.mean.twosides(n), 
             KS.mean.oneside(n))
         w <- c(x, y)
@@ -1265,7 +1269,7 @@ function (x, y, ..., alternative = c("two.sided", "less", "greater"),
             z = cumsum(ifelse(order(w, decreasing = T) <= n.x, 
                 rn1, -rn2))
         }
-        else break
+        else stop("Unknown weighting method")
         RES <- z
         max.ES <- max(RES)
         min.ES <- min(RES)
@@ -1365,7 +1369,7 @@ function (x, y, ..., alternative = c("two.sided", "less", "greater"),
             ny <- sum(abs(y))^2/sum(abs(y)^2)
             n <- nx * ny/(nx + ny)
         }
-        else break
+        else stop("Unknown weighting method")
         ES.norm <- ifelse(alternative == "two.sided", KS.mean.twosides(n), 
             KS.mean.oneside(n))
         w <- c(x, y)
@@ -1393,7 +1397,7 @@ function (x, y, ..., alternative = c("two.sided", "less", "greater"),
             z = cumsum(ifelse(order(w, decreasing = T) <= n.x, 
                 rn1, -rn2))
         }
-        else break
+        else stop("Unknown weighting method")
         RES <- z
         max.ES <- max(RES)
         min.ES <- min(RES)
