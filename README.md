@@ -36,6 +36,11 @@ library(iGSEA)
 The analysis scripts associated with the manuscript are maintained in
 [`Fanglabyaominghui/iGSEA-paper-code`](https://github.com/Fanglabyaominghui/iGSEA-paper-code).
 
+## Archival DOI
+
+- Version 0.1.1: [10.5281/zenodo.24743966](https://doi.org/10.5281/zenodo.24743966)
+- All versions: [10.5281/zenodo.24743965](https://doi.org/10.5281/zenodo.24743965)
+
 ## License
 
 GPL-3.
